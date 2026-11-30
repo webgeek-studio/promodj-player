@@ -3,6 +3,7 @@
   "name": "PromoDJ Player",
   "version": "1.3.1",
   "description": "Плеер миксов PromoDJ: пагинация, список треков и управление воспроизведением без отдельной вкладки.",
+  "homepage_url": "https://github.com/webgeek-studio/promodj-player",
   "minimum_chrome_version": "116",
   "permissions": [
     "sidePanel",

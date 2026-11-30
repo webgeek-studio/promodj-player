@@ -4,6 +4,8 @@
 
 **Unofficial PromoDJ mix player for Chrome / Edge.** Side panel, pagination, favorites, downloads. No build step — load the folder as an unpacked extension.
 
+Репозиторий: [github.com/webgeek-studio/promodj-player](https://github.com/webgeek-studio/promodj-player)
+
 ## Скриншоты
 
 | Миксы | Избранное |
@@ -35,7 +37,12 @@
 
 ## Установка
 
-1. Скачайте / скопируйте папку `promodj-player` себе на компьютер.
+1. Склонируйте репозиторий или скачайте ZIP с GitHub:
+
+   ```bash
+   git clone https://github.com/webgeek-studio/promodj-player.git
+   ```
+
 2. Откройте `chrome://extensions` (в Edge — `edge://extensions`).
 3. Включите **Режим разработчика**.
 4. Нажмите **Загрузить распакованное расширение** и выберите папку `promodj-player`.
