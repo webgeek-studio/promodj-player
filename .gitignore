@@ -1,0 +1,18 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors / IDEs
+.idea/
+.vscode/
+*.swp
+
+# Logs and archives
+*.log
+*.zip
+
+# Node / test tooling (the extension itself has no dependencies)
+node_modules/
+test-results/
+playwright-report/

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PromoDJ Player</title>
+    <link rel="stylesheet" href="sidepanel.css">
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" role="img">
+              <path d="M11 8.2v15.6L25 16 11 8.2Z" fill="currentColor"></path>
+              <rect x="5.5" y="12" width="2.4" height="8" rx="1.2" fill="currentColor" opacity=".65"></rect>
+              <rect x="2.5" y="14" width="1.8" height="4" rx=".9" fill="currentColor" opacity=".4"></rect>
+            </svg>
+          </span>
+          <span class="brand-name">PROMODJ <span>PLAYER</span></span>
+        </div>
+
+        <div class="topbar-right">
+          <span class="status-dot" id="statusDot" title="Плеер неактивен"></span>
+          <button class="icon-btn" id="openPageBtn" type="button" title="Открыть страницу на PromoDJ" aria-label="Открыть страницу на PromoDJ">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 4h6v6M20 4l-9 9M19 13.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </button>
+          <button class="icon-btn" id="refreshBtn" type="button" title="Обновить страницу" aria-label="Обновить страницу">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="player-card" id="playerCard" aria-label="Плеер">
+        <div class="now">
+          <div class="cover" id="cover" aria-hidden="true">
+            <span class="cover-glow"></span>
+            <span class="cover-eq"><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+
+          <div class="now-info">
+            <div class="now-kicker">
+              <span class="kicker-dot"></span>
+              <span id="nowKicker">PROMODJ MIXES</span>
+            </div>
+            <div class="now-title" id="nowTitle" aria-live="polite">Ничего не играет</div>
+            <div class="now-artist" id="nowArtist">Выберите микс в списке</div>
+            <div class="now-meta" id="nowMeta"></div>
+          </div>
+        </div>
+
+        <div
+          class="seek"
+          id="seek"
+          role="slider"
+          tabindex="0"
+          aria-label="Перемотка трека"
+          aria-valuemin="0"
+          aria-valuemax="0"
+          aria-valuenow="0"
+          aria-valuetext="0:00 из 0:00"
+        >
+          <div class="seek-buffer" id="seekBuffer"></div>
+          <div class="seek-progress" id="seekProgress"></div>
+          <div class="seek-thumb" id="seekThumb"></div>
+          <div class="seek-tooltip" id="seekTooltip" hidden></div>
+        </div>
+
+        <div class="time-row">
+          <span id="timeCurrent">0:00</span>
+          <span class="time-slash">/</span>
+          <span class="time-total" id="timeDuration">0:00</span>
+        </div>
+
+        <div class="controls">
+          <div class="main-controls">
+            <button class="ctl" id="prevBtn" type="button" title="Предыдущий микс" aria-label="Предыдущий микс" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 5v14M19 6.5 9.5 12 19 17.5V6.5Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </button>
+
+            <button class="play-btn" id="playBtn" type="button" title="Играть" aria-label="Играть" disabled>
+              <span class="play-spinner" aria-hidden="true"></span>
+              <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 6.2v11.6L18.5 12 9 6.2Z" fill="currentColor"></path>
+              </svg>
+              <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="7.5" y="6" width="3.4" height="12" rx="1" fill="currentColor"></rect>
+                <rect x="13.1" y="6" width="3.4" height="12" rx="1" fill="currentColor"></rect>
+              </svg>
+            </button>
+
+            <button class="ctl" id="nextBtn" type="button" title="Следующий микс" aria-label="Следующий микс" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M17 5v14M5 6.5 14.5 12 5 17.5V6.5Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </button>
+
+            <button class="ctl ctl-stop" id="stopBtn" type="button" title="Стоп" aria-label="Стоп" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor"></rect>
+              </svg>
+            </button>
+
+            <button class="ctl ctl-download" id="downloadBtn" type="button" title="Скачать микс" aria-label="Скачать микс" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </button>
+
+            <button class="ctl ctl-favorite" id="favoriteBtn" type="button" title="Добавить в избранное" aria-label="Добавить в избранное" aria-pressed="false" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path class="heart-path" d="M12 20.2 10.55 18.88C5.4 14.36 2 11.28 2 7.5 2 4.42 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.42 22 7.5c0 3.78-3.4 6.86-8.55 11.38L12 20.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="volume">
+            <button class="volume-btn" id="muteBtn" type="button" title="Выключить звук" aria-label="Выключить звук">
+              <svg class="ico-volume" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9.5v5h3.5l4 3.2V6.3l-4 3.2H4Z" fill="currentColor"></path>
+                <path d="M15 9a4.2 4.2 0 0 1 0 6M17.4 6.7a7.4 7.4 0 0 1 0 10.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+              </svg>
+              <svg class="ico-muted" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9.5v5h3.5l4 3.2V6.3l-4 3.2H4Z" fill="currentColor"></path>
+                <path d="m15.2 9.3 5 5.4M20.2 9.3l-5 5.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+              </svg>
+            </button>
+            <input class="volume-range" id="volume" type="range" min="0" max="100" step="1" value="80" aria-label="Громкость">
+          </div>
+        </div>
+      </section>
+
+      <section class="library" aria-label="Миксы и избранное">
+        <div class="library-head">
+          <div class="library-tabs" role="tablist" aria-label="Разделы">
+            <button class="library-tab is-active" id="mixesTab" type="button" role="tab" aria-selected="true" aria-controls="trackList">
+              Миксы <span class="page-label" id="pageLabel">стр. 1</span>
+            </button>
+            <button class="library-tab library-tab-favorites" id="favoritesTab" type="button" role="tab" aria-selected="false" aria-controls="trackList">
+              <svg class="tab-heart" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 20.2 10.55 18.88C5.4 14.36 2 11.28 2 7.5 2 4.42 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.42 22 7.5c0 3.78-3.4 6.86-8.55 11.38L12 20.2Z" fill="currentColor"></path>
+              </svg>
+              Избранное <span class="tab-badge" id="favoritesCount">0</span>
+            </button>
+          </div>
+          <div class="library-count" id="countLabel"></div>
+          <div class="loadbar" id="loadbar" hidden><span></span></div>
+        </div>
+
+        <div class="list-wrap" id="listWrap" aria-busy="true">
+          <div class="skeleton" id="skeleton" aria-hidden="true">
+            <div class="skel-row"><span class="skel-num"></span><span class="skel-lines"><i></i><i></i></span><span class="skel-time"></span></div>
+            <div class="skel-row"><span class="skel-num"></span><span class="skel-lines"><i></i><i></i></span><span class="skel-time"></span></div>
+            <div class="skel-row"><span class="skel-num"></span><span class="skel-lines"><i></i><i></i></span><span class="skel-time"></span></div>
+            <div class="skel-row"><span class="skel-num"></span><span class="skel-lines"><i></i><i></i></span><span class="skel-time"></span></div>
+            <div class="skel-row"><span class="skel-num"></span><span class="skel-lines"><i></i><i></i></span><span class="skel-time"></span></div>
+            <div class="skel-row"><span class="skel-num"></span><span class="skel-lines"><i></i><i></i></span><span class="skel-time"></span></div>
+          </div>
+
+          <div class="empty" id="empty" hidden>
+            <div class="empty-icon" aria-hidden="true">
+              <svg class="empty-icon-music" viewBox="0 0 24 24">
+                <path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                <circle cx="6.6" cy="18.2" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
+                <circle cx="16.6" cy="16.2" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
+              </svg>
+              <svg class="empty-icon-heart" viewBox="0 0 24 24">
+                <path d="M12 20.2 10.55 18.88C5.4 14.36 2 11.28 2 7.5 2 4.42 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.42 22 7.5c0 3.78-3.4 6.86-8.55 11.38L12 20.2Z" fill="currentColor"></path>
+              </svg>
+            </div>
+            <div class="empty-title" id="emptyTitle">Загрузка…</div>
+            <div class="empty-text" id="emptyText">Получаем миксы с PromoDJ</div>
+            <button class="retry-btn" id="retryBtn" type="button" hidden>Повторить</button>
+          </div>
+
+          <ul class="track-list" id="trackList"></ul>
+        </div>
+      </section>
+
+      <footer class="pager" aria-label="Пагинация">
+        <button class="page-arrow" id="prevPage" type="button" aria-label="Предыдущая страница" title="Предыдущая страница">‹</button>
+        <div class="page-numbers" id="pageNumbers"></div>
+        <button class="page-arrow" id="nextPage" type="button" aria-label="Следующая страница" title="Следующая страница">›</button>
+        <form class="jump" id="jumpForm">
+          <input id="pageInput" type="number" min="1" inputmode="numeric" placeholder="№" aria-label="Номер страницы">
+          <button type="submit" aria-label="Перейти к странице" title="Перейти к странице">→</button>
+        </form>
+      </footer>
+
+      <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    </div>
+
+    <template id="trackTemplate">
+      <li class="track">
+        <button class="track-btn" type="button">
+          <span class="track-action" aria-hidden="true">
+            <svg class="row-play" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 6.5v11L18 12 9 6.5Z" fill="currentColor"></path>
+            </svg>
+            <span class="row-spinner" aria-hidden="true"></span>
+          </span>
+          <span class="track-body">
+            <span class="track-artist"></span>
+            <span class="track-title"></span>
+            <span class="track-meta"></span>
+          </span>
+          <span class="track-side">
+            <span class="track-duration"></span>
+            <span class="mini-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+          </span>
+        </button>
+        <button class="track-remove" type="button" title="Убрать из избранного" aria-label="Убрать из избранного">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </li>
+    </template>
+
+    <script src="sidepanel.js"></script>
+  </body>
+</html>
